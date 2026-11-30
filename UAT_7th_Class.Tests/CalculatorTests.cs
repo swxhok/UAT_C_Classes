@@ -6,22 +6,6 @@ namespace UAT_7th_Class.Tests;
 [TestClass]
 public class CalculatorTests
 {
-    private Calculator _calculator = null!;
-
-    // Runs BEFORE each [TestMethod] (and each [DataRow] run)
-    [TestInitialize]
-    public void TestInitialize()
-    {
-        _calculator = new Calculator(0, 0);
-    }
-
-    // Runs AFTER each [TestMethod] (and each [DataRow] run)
-    [TestCleanup]
-    public void TestCleanup()
-    {
-        _calculator = null!;
-    }
-
     // ==========================================
     // 2. ADD TESTS (Data-Driven)
     // ==========================================
@@ -35,11 +19,10 @@ public class CalculatorTests
     public void Add_GivenTwoNumbers_ReturnsSum(double a, double b, double expected)
     {
         // Arrange
-        _calculator.Number1 = a;
-        _calculator.Number2 = b;
+        Calculator calculator = new Calculator(a, b);
 
         // Act
-        double result = _calculator.Add();
+        double result = calculator.Add();
 
         // Assert
         Assert.AreEqual(expected, result, 1e-9);
@@ -58,11 +41,10 @@ public class CalculatorTests
     public void Minus_GivenTwoNumbers_ReturnsDifference(double a, double b, double expected)
     {
         // Arrange
-        _calculator.Number1 = a;
-        _calculator.Number2 = b;
+        Calculator calculator = new Calculator(a, b);
 
         // Act
-        double result = _calculator.Minus();
+        double result = calculator.Minus();
 
         // Assert
         Assert.AreEqual(expected, result, 1e-9);
@@ -81,11 +63,10 @@ public class CalculatorTests
     public void Multiply_GivenTwoNumbers_ReturnsProduct(double a, double b, double expected)
     {
         // Arrange
-        _calculator.Number1 = a;
-        _calculator.Number2 = b;
+        Calculator calculator = new Calculator(a, b);
 
         // Act
-        double result = _calculator.Multiply();
+        double result = calculator.Multiply();
 
         // Assert
         Assert.AreEqual(expected, result, 1e-9);
@@ -104,11 +85,10 @@ public class CalculatorTests
     public void Divide_GivenValidNumbers_ReturnsQuotient(double a, double b, double expected)
     {
         // Arrange
-        _calculator.Number1 = a;
-        _calculator.Number2 = b;
+        Calculator calculator = new Calculator(a, b);
 
         // Act
-        double result = _calculator.Divide();
+        double result = calculator.Divide();
 
         // Assert
         Assert.AreEqual(expected, result, 1e-9);
@@ -119,11 +99,10 @@ public class CalculatorTests
     public void Divide_ByZero_ThrowsDivideByZeroException()
     {
         // Arrange
-        _calculator.Number1 = 10;
-        _calculator.Number2 = 0;
+        Calculator calculator = new Calculator(10, 0);
 
         // Act & Assert
-        Assert.ThrowsExactly<DivideByZeroException>(() => _calculator.Divide());
+        Assert.ThrowsExactly<DivideByZeroException>(() => calculator.Divide());
     }
 
     // ==========================================
@@ -140,11 +119,10 @@ public class CalculatorTests
     public void Power_GivenBaseAndExponent_ReturnsResult(double a, double b, double expected)
     {
         // Arrange
-        _calculator.Number1 = a;
-        _calculator.Number2 = b;
+        Calculator calculator = new Calculator(a, b);
 
         // Act
-        double result = _calculator.Power();
+        double result = calculator.Power();
 
         // Assert
         Assert.AreEqual(expected, result, 1e-9);
