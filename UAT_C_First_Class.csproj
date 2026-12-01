@@ -25,6 +25,7 @@
     <Compile Remove="UAT_7th_Class.cs" />
     <Compile Remove="UAT_7th_Class\**" />
     <Compile Remove="UAT_7th_Class.Tests\**" />
+    <Compile Remove="UAT_9th_Class.SeleniumTests\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -34,6 +35,7 @@
     <None Include="UAT_6th_Class\UAT_6th_Class.csproj" />
     <None Include="UAT_7th_Class\UAT_7th_Class.csproj" />
     <None Include="UAT_7th_Class.Tests\UAT_7th_Class.Tests.csproj" />
+    <None Include="UAT_9th_Class.SeleniumTests\UAT_9th_Class.SeleniumTests.csproj" />
   </ItemGroup>
 
 </Project>
