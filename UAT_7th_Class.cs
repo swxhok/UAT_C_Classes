@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace UAT_C_First_Class;
 
@@ -97,7 +98,7 @@ public static class UAT_7th_Class
                     throw new FormatException();
                 }
 
-                return double.Parse(input);
+                return double.Parse(input, CultureInfo.InvariantCulture);
             }
             catch (FormatException)
             {

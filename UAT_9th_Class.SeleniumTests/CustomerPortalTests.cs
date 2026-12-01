@@ -73,8 +73,8 @@ public class CustomerPortalTests
         WebDriver.Navigate().GoToUrl(PortalUrl);
         WebDriver.FindElement(By.Id("onetrust-accept-btn-handler")).Click();
 
-        // Act
-        IWebElement welcomeBanner = WebDriver.FindElement(By.XPath("/html/body/div[1]/div[2]/div/div[2]/div/h1"));
+        // Act: Use a relative selector (By.TagName) rather than a brittle absolute XPath
+        IWebElement welcomeBanner = WebDriver.FindElement(By.TagName("h1"));
         string welcomeBannerText = welcomeBanner.Text;
 
         // Assert

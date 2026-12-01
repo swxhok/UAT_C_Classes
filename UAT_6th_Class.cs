@@ -61,9 +61,9 @@ public static class UAT_6th_Class
         Address aliceAddress = new("10", "Oak Avenue", "Leeds", "West Yorkshire", "LS1 4AP");
         Customer customer3 = new Customer("Alice", "Walker", 29, aliceAddress);
 
-        Console.WriteLine($"{customer1.GetFullName()}'s Address: {customer1.Address.FormattedAddress}");
-        Console.WriteLine($"{customer2.GetFullName()}'s Address: {customer2.Address.FormattedAddress}");
-        Console.WriteLine($"{customer3.GetFullName()}'s Address: {customer3.Address?.FormattedAddress}\n");
+        Console.WriteLine($"{customer1.GetFullName()}'s Address: {customer1.Address?.FormattedAddress ?? "No address provided"}");
+        Console.WriteLine($"{customer2.GetFullName()}'s Address: {customer2.Address?.FormattedAddress ?? "No address provided"}");
+        Console.WriteLine($"{customer3.GetFullName()}'s Address: {customer3.Address?.FormattedAddress ?? "No address provided"}\n");
 
 
         // ==========================================
