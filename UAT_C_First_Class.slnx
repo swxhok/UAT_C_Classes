@@ -7,6 +7,7 @@
   <Project Path="UAT_9th_Class.SeleniumTests/UAT_9th_Class.SeleniumTests.csproj" />
   <Project Path="UAT_SeleniumDemo.Tests/UAT_SeleniumDemo.Tests.csproj" />
   <Project Path="UAT_10th_Class.PomTests/UAT_10th_Class.PomTests.csproj" />
+  <Project Path="UAT_11th_Class.WaitsAndXPathTests/UAT_11th_Class.WaitsAndXPathTests.csproj" />
   <Project Path="UAT_ForEach_Class/UAT_ForEach_Class.csproj" />
   <Project Path="UAT_C_First_Class.csproj" />
 </Solution>
