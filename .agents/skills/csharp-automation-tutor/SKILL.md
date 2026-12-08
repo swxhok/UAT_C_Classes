@@ -25,3 +25,6 @@ description: >-
 - Include clickable `file://` links to the exact files and line ranges being explained.
 - When explaining test suites, clarify where `[TestInitialize]` / `[TestCleanup]` (or `PageTest` setup/teardown) are invoked by the test runner.
 
+## Keeping Study Notes Up to Date
+- Whenever a new lesson project, test suite, or major concept is added, automatically update `LEARNING_NOTES.md` with a new row in the Solution Map, key concepts covered, and any new CLI commands.
+

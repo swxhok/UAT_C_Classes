@@ -30,3 +30,6 @@ Run targeted tests with:
 dotnet test <Project>\<Project>.csproj --filter TestCategory=<Category>
 ```
 
+## Keeping Study Notes Up to Date
+- Whenever a new Selenium lesson project, Page Object pattern, XPath technique, or wait helper is added, automatically update `LEARNING_NOTES.md` (Solution Map, key concepts, and CLI commands) and add new XPath patterns to [xpath-cheatsheet.md](./references/xpath-cheatsheet.md) when helpful.
+

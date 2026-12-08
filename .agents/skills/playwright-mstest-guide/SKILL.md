@@ -28,3 +28,6 @@ description: >-
 - **Slow motion (500 ms):** `dotnet test <Project>\<Project>.csproj -- Playwright.LaunchOptions.Headless=false Playwright.LaunchOptions.SlowMo=500`
 - **Codegen recorder:** `pwsh <Project>\bin\Debug\net10.0\playwright.ps1 codegen <url>`
 
+## Keeping Study Notes Up to Date
+- Whenever a new Playwright lesson project, locator/assertion pattern, or workflow is added, automatically update `LEARNING_NOTES.md` (Solution Map, key concepts, and CLI commands) and update [playwright-vs-selenium.md](./references/playwright-vs-selenium.md) when new comparisons apply.
+
