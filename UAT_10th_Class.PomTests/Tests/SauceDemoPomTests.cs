@@ -90,6 +90,7 @@ public class SauceDemoPomTests
         productsPage.AddBackpackToCart();
         productsPage.AddBikeLightToCart();
 
+        productsPage.Header.WaitForCartItemCount(2);
         Assert.AreEqual(2, productsPage.Header.GetCartItemCount());
 
         CartPage cartPage = productsPage.Header.ClickCartIcon();
@@ -114,11 +115,13 @@ public class SauceDemoPomTests
         productsPage.AddBackpackToCart();
         CartPage cartPage = productsPage.Header.ClickCartIcon();
 
-        // Act: Note ImplicitWait is briefly lowered when checking an element is gone
+        // Act
         cartPage.RemoveBackpack();
-        _webDriver.Manage().Timeouts().ImplicitWait = TimeSpan.FromMilliseconds(500);
 
-        // Assert
+        // Assert: Wait explicitly for the badge and item to be removed from the DOM
+        cartPage.Header.WaitForCartItemCount(0);
+        cartPage.WaitForItemRemoved("Sauce Labs Backpack");
+
         Assert.AreEqual(0, cartPage.Header.GetCartItemCount());
         Assert.IsFalse(cartPage.ContainsItem("Sauce Labs Backpack"));
     }
@@ -138,7 +141,8 @@ public class SauceDemoPomTests
         // Act
         productsPage.SortByValue("za");
 
-        // Assert
+        // Assert: Wait explicitly for the DOM to reorder before reading the first product name
+        productsPage.WaitForFirstProductName("Test.allTheThings() T-Shirt (Red)");
         Assert.AreEqual("Test.allTheThings() T-Shirt (Red)", productsPage.GetFirstProductName());
     }
 }

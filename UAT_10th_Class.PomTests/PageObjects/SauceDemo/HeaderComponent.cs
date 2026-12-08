@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 
 namespace UAT_10th_Class.PomTests.PageObjects.SauceDemo;
 
@@ -33,6 +35,23 @@ public class HeaderComponent
         }
 
         return 0;
+    }
+
+    public void WaitForCartItemCount(int expectedCount, int timeoutSeconds = 5)
+    {
+        TimeSpan previousImplicitWait = WebDriver.Manage().Timeouts().ImplicitWait;
+        WebDriver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
+
+        try
+        {
+            WebDriverWait wait = new(WebDriver, TimeSpan.FromSeconds(timeoutSeconds));
+            wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+            wait.Until(_ => GetCartItemCount() == expectedCount);
+        }
+        finally
+        {
+            WebDriver.Manage().Timeouts().ImplicitWait = previousImplicitWait;
+        }
     }
 
     public CartPage ClickCartIcon()

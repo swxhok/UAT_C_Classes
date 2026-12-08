@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenQA.Selenium;
@@ -50,6 +51,13 @@ public class ProductsPage
     public string GetFirstProductName()
     {
         return InventoryItemNames.First().Text;
+    }
+
+    public void WaitForFirstProductName(string expectedName, int timeoutSeconds = 5)
+    {
+        WebDriverWait wait = new(WebDriver, TimeSpan.FromSeconds(timeoutSeconds));
+        wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+        wait.Until(_ => InventoryItemNames.FirstOrDefault()?.Text == expectedName);
     }
 }
 

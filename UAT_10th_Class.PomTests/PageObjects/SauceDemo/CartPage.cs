@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 
 namespace UAT_10th_Class.PomTests.PageObjects.SauceDemo;
 
@@ -40,6 +42,23 @@ public class CartPage
     public void RemoveBackpack()
     {
         RemoveBackpackButton.Click();
+    }
+
+    public void WaitForItemRemoved(string productName, int timeoutSeconds = 5)
+    {
+        TimeSpan previousImplicitWait = WebDriver.Manage().Timeouts().ImplicitWait;
+        WebDriver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
+
+        try
+        {
+            WebDriverWait wait = new(WebDriver, TimeSpan.FromSeconds(timeoutSeconds));
+            wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+            wait.Until(_ => !ContainsItem(productName));
+        }
+        finally
+        {
+            WebDriver.Manage().Timeouts().ImplicitWait = previousImplicitWait;
+        }
     }
 
     public ProductsPage ClickContinueShopping()
