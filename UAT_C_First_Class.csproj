@@ -30,6 +30,7 @@
     <Compile Remove="UAT_10th_Class.PomTests\**" />
     <Compile Remove="UAT_11th_Class.WaitsAndXPathTests\**" />
     <Compile Remove="UAT_Playwright.Tests\**" />
+    <Compile Remove="UAT_BrowserStack_Playwright.Tests\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -44,6 +45,7 @@
     <None Include="UAT_10th_Class.PomTests\UAT_10th_Class.PomTests.csproj" />
     <None Include="UAT_11th_Class.WaitsAndXPathTests\UAT_11th_Class.WaitsAndXPathTests.csproj" />
     <None Include="UAT_Playwright.Tests\UAT_Playwright.Tests.csproj" />
+    <None Include="UAT_BrowserStack_Playwright.Tests\UAT_BrowserStack_Playwright.Tests.csproj" />
   </ItemGroup>
 
 </Project>

@@ -20,6 +20,7 @@ A quick-reference study guide covering every lesson project in [UAT_C_First_Clas
 | `UAT_10th_Class.PomTests` (`PageObjects/`, `Tests/`) | Selenium + POM | **Page Object Model**: separating locators & browser actions (Page Objects) from assertions (Test Classes), sub-Page Object components (`HeaderComponent`), `SelectElement` dropdown sorting. |
 | `UAT_11th_Class.WaitsAndXPathTests` (`Helpers/`, `PageObjects/`, `Tests/`) | Selenium + POM | **Relative XPaths & Waits**: `text()`, `contains()`, `@id`, `@name`, `*`, child `/`, parent `/..`, `ImplicitWait`, **Explicit Waits** (`WebDriverWait` + `ExpectedConditions`), `[DoNotParallelize]`. |
 | `UAT_Playwright.Tests` (`PageObjects/`, `Tests/`) | Playwright + MSTest v4 | **Playwright Basics**: `Microsoft.Playwright.MSTest.v4`, `PageTest` (auto setup/teardown), `async`/`await`, user-facing `ILocator`s (`GetByRole`, `GetByPlaceholder`, `.Filter()`), auto-waiting, web-first `Expect(...)` assertions. |
+| `UAT_BrowserStack_Playwright.Tests` (`BrowserStackPlaywrightTestBase.cs`, `Tests/`) | Playwright + BrowserStack Automate | **BrowserStack Automate POC**: remote Playwright via `wss://cdp.browserstack.com/playwright`, env-var credentials, `[DataRow]` cross-browser matrix (Chrome, Edge, macOS WebKit), `browserstack_executor` pass/fail status reporting, `Workers = 2` parallel cap. |
 
 ---
 
@@ -81,6 +82,11 @@ dotnet test UAT_Playwright.Tests\UAT_Playwright.Tests.csproj -- Playwright.Launc
 
 # Record new Playwright C# steps with Codegen
 pwsh UAT_Playwright.Tests\bin\Debug\net10.0\playwright.ps1 codegen https://www.saucedemo.com/
+
+# Run BrowserStack Automate Playwright POC (set credentials in current PowerShell session first)
+$env:BROWSERSTACK_USERNAME="your_username"; $env:BROWSERSTACK_ACCESS_KEY="your_access_key"
+dotnet test UAT_BrowserStack_Playwright.Tests\UAT_BrowserStack_Playwright.Tests.csproj --filter TestCategory=Smoke
+dotnet test UAT_BrowserStack_Playwright.Tests\UAT_BrowserStack_Playwright.Tests.csproj
 ```
 
 ---
