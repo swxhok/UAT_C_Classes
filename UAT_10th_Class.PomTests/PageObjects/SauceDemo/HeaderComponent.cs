@@ -58,7 +58,10 @@ public class HeaderComponent
     {
         CartLink.Click();
         WebDriverWait wait = new(WebDriver, TimeSpan.FromSeconds(10));
-        wait.Until(driver => driver.Url.Contains("cart.html"));
+        wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+        wait.Until(driver =>
+            driver.Url.Contains("cart.html") &&
+            driver.FindElement(By.ClassName("title")).Text == "Your Cart");
         return new CartPage(WebDriver);
     }
 }
