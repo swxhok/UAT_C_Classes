@@ -1,4 +1,6 @@
+using System;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 
 namespace UAT_10th_Class.PomTests.PageObjects.CustomerPortal;
 
@@ -19,17 +21,17 @@ public class CustomerPortalPageObject
     private IWebElement AcceptCookiesButton => WebDriver.FindElement(By.Id("onetrust-accept-btn-handler"));
     private IWebElement UseSkiptonOnlineButton =>
         WebDriver.FindElement(By.XPath("//*[self::a or self::button][contains(., 'I use Skipton Online')]"));
-    private IWebElement LoginIdTextBox => WebDriver.FindElement(By.Id("LoginId"));
+    private IWebElement LoginIdTextBox => WebDriver.FindElement(By.Name("LoginId"));
     private IWebElement PasswordTextBox => WebDriver.FindElement(By.Id("Password"));
     private IWebElement LoginButton => WebDriver.FindElement(By.CssSelector("form[action='/portal/SignUp/Login'] button"));
     private IWebElement WelcomeBanner => WebDriver.FindElement(By.TagName("h1"));
     private IWebElement SecurityDetailsIncorrectMessage =>
-        WebDriver.FindElement(By.CssSelector(".alert.alert-danger"));
+        WebDriver.FindElement(By.CssSelector(".alert.alert-danger[role='alert']"));
 
     // Public read-only properties exposing text/values to assertions in Test Classes
     public string WelcomeBannerText => WelcomeBanner.Text;
     public string LoginIdValue => LoginIdTextBox.GetAttribute("value") ?? string.Empty;
-    public string SecurityDetailsIncorrectMessageText => SecurityDetailsIncorrectMessage.Text;
+    public string SecurityDetailsIncorrectMessageText => SecurityDetailsIncorrectMessage.Text.Trim();
 
     // Constructor: receives the active browser driver from the test
     public CustomerPortalPageObject(IWebDriver webDriver)
@@ -78,9 +80,20 @@ public class CustomerPortalPageObject
         ClickLoginButton();
     }
 
+    // Waits explicitly for the hidden '.alert.alert-danger' div to become visible after login submits
     public bool IsSecurityDetailsIncorrectMessageDisplayed()
     {
-        return SecurityDetailsIncorrectMessage.Displayed;
+        WebDriverWait wait = new(WebDriver, TimeSpan.FromSeconds(10));
+        try
+        {
+            return wait.Until(_ =>
+                SecurityDetailsIncorrectMessage.Displayed &&
+                !string.IsNullOrWhiteSpace(SecurityDetailsIncorrectMessage.Text));
+        }
+        catch (WebDriverTimeoutException)
+        {
+            return false;
+        }
     }
 }
 

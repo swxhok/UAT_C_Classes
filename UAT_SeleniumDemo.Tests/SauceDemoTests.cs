@@ -5,6 +5,7 @@ using OpenQA.Selenium.Chrome;
 namespace UAT_SeleniumDemo.Tests;
 
 [TestClass]
+[DoNotParallelize] // Prevents multiple headed Chrome windows from stealing focus from each other
 public class SauceDemoTests
 {
     // Public practice store built specifically for learning Selenium automation

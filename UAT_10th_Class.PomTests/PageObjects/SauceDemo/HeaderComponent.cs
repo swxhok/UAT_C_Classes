@@ -57,6 +57,8 @@ public class HeaderComponent
     public CartPage ClickCartIcon()
     {
         CartLink.Click();
+        WebDriverWait wait = new(WebDriver, TimeSpan.FromSeconds(10));
+        wait.Until(driver => driver.Url.Contains("cart.html"));
         return new CartPage(WebDriver);
     }
 }

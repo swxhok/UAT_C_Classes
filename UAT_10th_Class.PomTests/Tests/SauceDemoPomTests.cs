@@ -14,6 +14,7 @@ namespace UAT_10th_Class.PomTests.Tests;
 //   2. Every test reads like plain English user steps.
 //   3. All assertions stay in the test class, while all Selenium mechanics live in PageObjects/.
 [TestClass]
+[DoNotParallelize] // Prevents multiple headed Chrome windows from stealing focus from each other
 public class SauceDemoPomTests
 {
     private IWebDriver _webDriver = null!;
@@ -21,7 +22,12 @@ public class SauceDemoPomTests
     [TestInitialize]
     public void TestInitialize()
     {
-        _webDriver = new ChromeDriver();
+        ChromeOptions options = new();
+        options.AddUserProfilePreference("credentials_enable_service", false);
+        options.AddUserProfilePreference("profile.password_manager_enabled", false);
+        options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
+
+        _webDriver = new ChromeDriver(options);
         _webDriver.Manage().Window.Maximize();
         _webDriver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
     }
