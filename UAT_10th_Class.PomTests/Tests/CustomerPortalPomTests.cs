@@ -11,6 +11,7 @@ namespace UAT_10th_Class.PomTests.Tests;
 // Compare this with Lab 9's CustomerPortalTests.cs:
 // Notice there are NO 'By.Id', 'By.Name', or 'IWebElement' calls anywhere in this test class!
 [TestClass]
+[DoNotParallelize]
 public class CustomerPortalPomTests
 {
     private IWebDriver _webDriver = null!;
@@ -53,6 +54,7 @@ public class CustomerPortalPomTests
         CustomerPortalPageObject portalPage = new(_webDriver);
         portalPage.NavigateToPage();
         portalPage.ClickAcceptCookiesButton();
+        portalPage.ClickUseSkiptonOnlineButton();
 
         // Act
         portalPage.EnterLoginId("Hello");
@@ -69,6 +71,7 @@ public class CustomerPortalPomTests
         CustomerPortalPageObject portalPage = new(_webDriver);
         portalPage.NavigateToPage();
         portalPage.ClickAcceptCookiesButton();
+        portalPage.ClickUseSkiptonOnlineButton();
 
         // Act: Uses the combined Login(...) method on the Page Object
         portalPage.Login("IncorrectLoginId", "Password01");

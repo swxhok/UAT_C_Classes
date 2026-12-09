@@ -57,6 +57,7 @@ public class CustomerPortalWaitsAndXPathTests
         CustomerPortalPage portalPage = new(_webDriver);
         portalPage.NavigateToPage();
         portalPage.ClickAcceptCookies();
+        portalPage.ClickUseSkiptonOnline();
 
         // Act
         portalPage.EnterLoginIdUsingIdXPath("TestUser123");

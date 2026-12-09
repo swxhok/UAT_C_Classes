@@ -17,6 +17,8 @@ public class CustomerPortalPageObject
 
     // Private element properties (hidden from test classes so locators live in ONE place)
     private IWebElement AcceptCookiesButton => WebDriver.FindElement(By.Id("onetrust-accept-btn-handler"));
+    private IWebElement UseSkiptonOnlineButton =>
+        WebDriver.FindElement(By.XPath("//*[self::a or self::button][contains(., 'I use Skipton Online')]"));
     private IWebElement LoginIdTextBox => WebDriver.FindElement(By.Id("LoginId"));
     private IWebElement PasswordTextBox => WebDriver.FindElement(By.Id("Password"));
     private IWebElement LoginButton => WebDriver.FindElement(By.CssSelector("form[action='/portal/SignUp/Login'] button"));
@@ -44,6 +46,11 @@ public class CustomerPortalPageObject
     public void ClickAcceptCookiesButton()
     {
         AcceptCookiesButton.Click();
+    }
+
+    public void ClickUseSkiptonOnlineButton()
+    {
+        UseSkiptonOnlineButton.Click();
     }
 
     public void EnterLoginId(string loginId)

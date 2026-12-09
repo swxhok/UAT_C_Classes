@@ -5,6 +5,7 @@ using OpenQA.Selenium.Chrome;
 namespace UAT_9th_Class.SeleniumTests;
 
 [TestClass]
+[DoNotParallelize] // Prevents multiple headed Chrome windows from stealing focus from each other
 public class CustomerPortalTests
 {
     private const string PortalUrl = "https://uat1-secure.skipton.co.uk/";
@@ -53,6 +54,7 @@ public class CustomerPortalTests
         // Arrange
         WebDriver.Navigate().GoToUrl(PortalUrl);
         WebDriver.FindElement(By.Id("onetrust-accept-btn-handler")).Click();
+        WebDriver.FindElement(By.XPath("//*[self::a or self::button][contains(., 'I use Skipton Online')]")).Click();
 
         // Act
         IWebElement loginIdField = WebDriver.FindElement(By.Name("LoginId"));

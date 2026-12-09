@@ -38,6 +38,9 @@ public class CustomerPortalPage
     private static readonly By AcceptCookiesButtonBy =
         By.XPath("//button[@id=\"onetrust-accept-btn-handler\"]");
 
+    private static readonly By UseSkiptonOnlineButtonBy =
+        By.XPath("//*[self::a or self::button][contains(.,\"I use Skipton Online\")]");
+
     private static readonly By PasswordInputBy =
         By.XPath("//input[@id=\"Password\"]");
 
@@ -60,6 +63,13 @@ public class CustomerPortalPage
     {
         IWebElement acceptButton = _wait.Until(ExpectedConditions.ElementToBeClickable(AcceptCookiesButtonBy));
         acceptButton.Click();
+    }
+
+    // Explicit Wait: click through the portal selector screen to the classic Skipton Online login form
+    public void ClickUseSkiptonOnline()
+    {
+        IWebElement button = _wait.Until(ExpectedConditions.ElementToBeClickable(UseSkiptonOnlineButtonBy));
+        button.Click();
     }
 
     // Explicit Wait: wait until the welcome banner is visible (exact text XPath)
