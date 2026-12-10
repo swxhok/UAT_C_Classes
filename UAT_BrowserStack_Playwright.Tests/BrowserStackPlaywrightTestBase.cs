@@ -16,7 +16,8 @@ namespace UAT_BrowserStack_Playwright.Tests;
 //   1. Zero extra NuGet adapters — uses built-in System.Text.Json + Microsoft.Playwright.
 //   2. Credentials are read ONLY from environment variables (never committed to Git).
 //   3. Automatically marks each BrowserStack session as Passed/Failed in [TestCleanup].
-//   4. Safely marks tests Inconclusive if credentials are not set, so local/CI solution runs stay green.
+//   4. Automatically falls back to a local Playwright browser when BrowserStack credentials are not set,
+//      so all tests stay runnable even without an active Automate license.
 public abstract class BrowserStackPlaywrightTestBase
 {
     public TestContext TestContext { get; set; } = null!;
@@ -24,10 +25,12 @@ public abstract class BrowserStackPlaywrightTestBase
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IPage? _page;
+    private bool _isBrowserStackSession;
 
     /// <summary>
     /// Opens a remote Playwright browser session on BrowserStack Automate and returns a fresh IPage.
-    /// Defaults can be overridden per-test (for cross-browser [DataRow] matrices) or via env vars.
+    /// If BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY are not set (or BROWSERSTACK_LOCAL_FALLBACK=true),
+    /// automatically falls back to a local Playwright browser.
     /// </summary>
     protected async Task<IPage> CreateBrowserStackPageAsync(
         string? os = null,
@@ -37,18 +40,27 @@ public abstract class BrowserStackPlaywrightTestBase
     {
         string? username = Environment.GetEnvironmentVariable("BROWSERSTACK_USERNAME");
         string? accessKey = Environment.GetEnvironmentVariable("BROWSERSTACK_ACCESS_KEY");
-
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(accessKey))
-        {
-            Assert.Inconclusive(
-                "BrowserStack credentials not found. Set BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY " +
-                "in your terminal before running this POC project (see UAT_BrowserStack_Playwright.Tests/README.md).");
-        }
+        bool forceLocal = string.Equals(
+            Environment.GetEnvironmentVariable("BROWSERSTACK_LOCAL_FALLBACK"),
+            "true",
+            StringComparison.OrdinalIgnoreCase);
 
         string targetOs = os ?? Environment.GetEnvironmentVariable("BROWSERSTACK_OS") ?? "Windows";
         string targetOsVersion = osVersion ?? Environment.GetEnvironmentVariable("BROWSERSTACK_OS_VERSION") ?? "11";
         string targetBrowser = browser ?? Environment.GetEnvironmentVariable("BROWSERSTACK_BROWSER") ?? "chrome";
         string targetBrowserVersion = browserVersion ?? Environment.GetEnvironmentVariable("BROWSERSTACK_BROWSER_VERSION") ?? "latest";
+
+        _playwright = await Playwright.CreateAsync();
+
+        if (forceLocal || string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(accessKey))
+        {
+            _isBrowserStackSession = false;
+            _browser = await LaunchLocalFallbackBrowserAsync(_playwright, targetBrowser);
+            _page = await _browser.NewPageAsync();
+            return _page;
+        }
+
+        _isBrowserStackSession = true;
         string buildName = Environment.GetEnvironmentVariable("BROWSERSTACK_BUILD") ?? "UAT-Playwright-POC";
         string projectName = Environment.GetEnvironmentVariable("BROWSERSTACK_PROJECT") ?? "UAT_C_First_Class";
 
@@ -79,7 +91,7 @@ public abstract class BrowserStackPlaywrightTestBase
         string capsJson = JsonSerializer.Serialize(capabilities);
         string wsEndpoint = $"wss://cdp.browserstack.com/playwright?caps={Uri.EscapeDataString(capsJson)}";
 
-        _playwright = await Playwright.CreateAsync();
+        TestContext.WriteLine($"Running on BrowserStack Automate: {targetOs} {targetOsVersion} / {targetBrowser} {targetBrowserVersion}");
 
         // BrowserStack's Playwright WebSocket endpoint is always connected via Chromium.ConnectAsync,
         // while the actual remote browser (chrome, edge, playwright-firefox, playwright-webkit)
@@ -88,6 +100,36 @@ public abstract class BrowserStackPlaywrightTestBase
         _page = await _browser.NewPageAsync();
 
         return _page;
+    }
+
+    private async Task<IBrowser> LaunchLocalFallbackBrowserAsync(IPlaywright playwright, string targetBrowser)
+    {
+        bool headless = Environment.GetEnvironmentVariable("HEADED") != "1";
+        string normalized = targetBrowser.Trim().ToLowerInvariant();
+
+        TestContext.WriteLine(
+            $"BrowserStack credentials not set — running local Playwright fallback ({normalized}, Headless={headless}).");
+
+        return normalized switch
+        {
+            "edge" or "msedge" => await playwright.Chromium.LaunchAsync(new()
+            {
+                Channel = "msedge",
+                Headless = headless
+            }),
+            "firefox" or "playwright-firefox" => await playwright.Firefox.LaunchAsync(new()
+            {
+                Headless = headless
+            }),
+            "webkit" or "playwright-webkit" => await playwright.Webkit.LaunchAsync(new()
+            {
+                Headless = headless
+            }),
+            _ => await playwright.Chromium.LaunchAsync(new()
+            {
+                Headless = headless
+            })
+        };
     }
 
     /// <summary>
@@ -101,7 +143,7 @@ public abstract class BrowserStackPlaywrightTestBase
     {
         try
         {
-            if (_page is not null)
+            if (_isBrowserStackSession && _page is not null)
             {
                 bool passed = TestContext.CurrentTestOutcome == UnitTestOutcome.Passed;
                 var statusPayload = new

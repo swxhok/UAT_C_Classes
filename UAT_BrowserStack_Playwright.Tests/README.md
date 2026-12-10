@@ -2,6 +2,8 @@
 
 This is an isolated MSTest v4 (.NET 10) project that connects Playwright tests directly to **BrowserStack Automate** without modifying any of your existing local Selenium or Playwright projects.
 
+> **Local Fallback Mode:** If `BROWSERSTACK_USERNAME` / `BROWSERSTACK_ACCESS_KEY` are **not** set (or if `$env:BROWSERSTACK_LOCAL_FALLBACK = "true"`), tests automatically run locally using Playwright's bundled Chromium, Edge (`msedge`), Firefox, or WebKit browsers—so you can run the full suite even without an active Automate license.
+
 ## 1. Set Your BrowserStack Credentials (PowerShell)
 
 Find your **Username** and **Access Key** in BrowserStack under **Account (top-right) -> Access Key**, then set them in your current PowerShell terminal session (never commit credentials to Git):

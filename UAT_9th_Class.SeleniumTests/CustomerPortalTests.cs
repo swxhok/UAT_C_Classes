@@ -8,7 +8,7 @@ namespace UAT_9th_Class.SeleniumTests;
 [DoNotParallelize] // Prevents multiple headed Chrome windows from stealing focus from each other
 public class CustomerPortalTests
 {
-    private const string PortalUrl = "https://uat1-secure.skipton.co.uk/";
+    private const string PortalUrl = "https://secure.skipton.co.uk/";
 
     private IWebDriver WebDriver = null!;
 
