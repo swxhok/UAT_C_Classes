@@ -1,0 +1,20 @@
+version: 2
+
+# Default snapshot settings applied to every Percy snapshot unless overridden in C#
+snapshot:
+  # Responsive viewport widths (mobile, tablet, desktop)
+  widths:
+    - 375
+    - 768
+    - 1280
+  min-height: 1024
+  # Global Percy-only CSS: freezes animations/transitions to prevent flaky visual diffs
+  percy-css: |
+    *, *::before, *::after {
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
+    }
+
+discovery:
+  network-idle-timeout: 750
+

@@ -31,6 +31,7 @@
     <Compile Remove="UAT_11th_Class.WaitsAndXPathTests\**" />
     <Compile Remove="UAT_Playwright.Tests\**" />
     <Compile Remove="UAT_BrowserStack_Playwright.Tests\**" />
+    <Compile Remove="UAT_Percy.VisualTests\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +47,7 @@
     <None Include="UAT_11th_Class.WaitsAndXPathTests\UAT_11th_Class.WaitsAndXPathTests.csproj" />
     <None Include="UAT_Playwright.Tests\UAT_Playwright.Tests.csproj" />
     <None Include="UAT_BrowserStack_Playwright.Tests\UAT_BrowserStack_Playwright.Tests.csproj" />
+    <None Include="UAT_Percy.VisualTests\UAT_Percy.VisualTests.csproj" />
   </ItemGroup>
 
 </Project>

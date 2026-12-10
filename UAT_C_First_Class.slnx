@@ -10,6 +10,7 @@
   <Project Path="UAT_11th_Class.WaitsAndXPathTests/UAT_11th_Class.WaitsAndXPathTests.csproj" />
   <Project Path="UAT_Playwright.Tests/UAT_Playwright.Tests.csproj" />
   <Project Path="UAT_BrowserStack_Playwright.Tests/UAT_BrowserStack_Playwright.Tests.csproj" />
+  <Project Path="UAT_Percy.VisualTests/UAT_Percy.VisualTests.csproj" />
   <Project Path="UAT_ForEach_Class/UAT_ForEach_Class.csproj" />
   <Project Path="UAT_C_First_Class.csproj" />
 </Solution>
