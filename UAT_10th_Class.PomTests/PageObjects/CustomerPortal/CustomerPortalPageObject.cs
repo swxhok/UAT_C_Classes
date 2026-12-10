@@ -14,7 +14,7 @@ public class CustomerPortalPageObject
     public IWebDriver WebDriver { get; }
 
     // Page metadata properties
-    public string Url => "https://uat1-secure.skipton.co.uk/";
+    public string Url => "https://secure.skipton.co.uk/";
     public string Title => "Login | Sign Up - Skipton Online";
 
     // Private element properties (hidden from test classes so locators live in ONE place)
