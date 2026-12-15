@@ -7,11 +7,11 @@ namespace UAT_Percy.VisualTests.PageObjects;
 // ==========================================
 // PAGE OBJECT FOR PERCY VISUAL TESTING TRIAL (SauceDemo)
 // ==========================================
-public class SauceDemoStorePage
+public class SauceDemoStorePage(IPage page)
 {
-    private readonly IPage _page;
+    private readonly IPage _page = page;
 
-    public string BaseUrl => "https://www.saucedemo.com/";
+    public static string BaseUrl => "https://www.saucedemo.com/";
 
     public ILocator UsernameInput => _page.GetByPlaceholder("Username");
     public ILocator PasswordInput => _page.GetByPlaceholder("Password");
@@ -30,11 +30,6 @@ public class SauceDemoStorePage
             Environment.GetEnvironmentVariable("SIMULATE_VISUAL_CHANGE"),
             "true",
             StringComparison.OrdinalIgnoreCase);
-
-    public SauceDemoStorePage(IPage page)
-    {
-        _page = page;
-    }
 
     public async Task NavigateToLoginAsync()
     {

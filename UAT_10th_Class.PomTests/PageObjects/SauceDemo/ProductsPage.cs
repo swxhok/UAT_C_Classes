@@ -9,12 +9,12 @@ namespace UAT_10th_Class.PomTests.PageObjects.SauceDemo;
 // ==========================================
 // PAGE OBJECT 2: PRODUCTS (INVENTORY) PAGE
 // ==========================================
-public class ProductsPage
+public class ProductsPage(IWebDriver webDriver)
 {
-    public IWebDriver WebDriver { get; }
+    public IWebDriver WebDriver { get; } = webDriver;
 
     // Sub-Page Object representing the top header / cart bar (composition, just like Lesson 10's AboutYou example!)
-    public HeaderComponent Header { get; }
+    public HeaderComponent Header { get; } = new(webDriver);
 
     private IWebElement PageTitle => WebDriver.FindElement(By.ClassName("title"));
     private IWebElement AddBackpackButton => WebDriver.FindElement(By.Id("add-to-cart-sauce-labs-backpack"));
@@ -24,12 +24,6 @@ public class ProductsPage
 
     public string PageTitleText => PageTitle.Text;
     public string CurrentUrl => WebDriver.Url;
-
-    public ProductsPage(IWebDriver webDriver)
-    {
-        WebDriver = webDriver;
-        Header = new HeaderComponent(webDriver);
-    }
 
     public void AddBackpackToCart()
     {
@@ -44,7 +38,7 @@ public class ProductsPage
     // Challenge 1 extension: Sort products using Selenium's SelectElement helper
     public void SortByValue(string sortValue)
     {
-        SelectElement select = new SelectElement(SortDropdown);
+        SelectElement select = new(SortDropdown);
         select.SelectByValue(sortValue);
     }
 

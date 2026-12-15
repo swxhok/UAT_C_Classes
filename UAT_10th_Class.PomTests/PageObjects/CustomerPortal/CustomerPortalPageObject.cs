@@ -9,13 +9,13 @@ namespace UAT_10th_Class.PomTests.PageObjects.CustomerPortal;
 // ==========================================
 // Encapsulates all URLs, Selenium locators, and actions for the Customer Portal Sign-Up / Login page.
 // Notice there are NO MSTest Assert statements here — assertions belong in the Test Class.
-public class CustomerPortalPageObject
+public class CustomerPortalPageObject(IWebDriver webDriver)
 {
-    public IWebDriver WebDriver { get; }
+    public IWebDriver WebDriver { get; } = webDriver;
 
     // Page metadata properties
-    public string Url => "https://secure.skipton.co.uk/";
-    public string Title => "Login | Sign Up - Skipton Online";
+    public static string Url => "https://secure.skipton.co.uk/";
+    public static string Title => "Login | Sign Up - Skipton Online";
 
     // Private element properties (hidden from test classes so locators live in ONE place)
     private IWebElement AcceptCookiesButton => WebDriver.FindElement(By.Id("onetrust-accept-btn-handler"));
@@ -32,12 +32,6 @@ public class CustomerPortalPageObject
     public string WelcomeBannerText => WelcomeBanner.Text;
     public string LoginIdValue => LoginIdTextBox.GetAttribute("value") ?? string.Empty;
     public string SecurityDetailsIncorrectMessageText => SecurityDetailsIncorrectMessage.Text.Trim();
-
-    // Constructor: receives the active browser driver from the test
-    public CustomerPortalPageObject(IWebDriver webDriver)
-    {
-        WebDriver = webDriver;
-    }
 
     // --- Page Action Methods ---
     public void NavigateToPage()

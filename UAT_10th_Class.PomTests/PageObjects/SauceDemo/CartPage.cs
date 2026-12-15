@@ -9,11 +9,11 @@ namespace UAT_10th_Class.PomTests.PageObjects.SauceDemo;
 // ==========================================
 // PAGE OBJECT 3: SHOPPING CART PAGE
 // ==========================================
-public class CartPage
+public class CartPage(IWebDriver webDriver)
 {
-    public IWebDriver WebDriver { get; }
+    public IWebDriver WebDriver { get; } = webDriver;
 
-    public HeaderComponent Header { get; }
+    public HeaderComponent Header { get; } = new(webDriver);
 
     private IWebElement PageTitle => WebDriver.FindElement(By.ClassName("title"));
     private IReadOnlyCollection<IWebElement> CartItemNames => WebDriver.FindElements(By.ClassName("inventory_item_name"));
@@ -22,15 +22,9 @@ public class CartPage
 
     public string PageTitleText => PageTitle.Text;
 
-    public CartPage(IWebDriver webDriver)
-    {
-        WebDriver = webDriver;
-        Header = new HeaderComponent(webDriver);
-    }
-
     public List<string> GetItemNames()
     {
-        return CartItemNames.Select(item => item.Text).ToList();
+        return [.. CartItemNames.Select(item => item.Text)];
     }
 
     public bool ContainsItem(string productName)

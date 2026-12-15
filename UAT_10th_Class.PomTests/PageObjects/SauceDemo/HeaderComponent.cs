@@ -11,17 +11,12 @@ namespace UAT_10th_Class.PomTests.PageObjects.SauceDemo;
 // Lesson 10 teaches that a Page Object doesn't have to be an entire webpage —
 // shared sections (like a top navigation/cart bar) can be their own Page Object
 // and exposed as a property on parent pages!
-public class HeaderComponent
+public class HeaderComponent(IWebDriver webDriver)
 {
-    protected IWebDriver WebDriver { get; }
+    protected IWebDriver WebDriver { get; } = webDriver;
 
     private IWebElement CartLink => WebDriver.FindElement(By.ClassName("shopping_cart_link"));
     private IReadOnlyCollection<IWebElement> CartBadges => WebDriver.FindElements(By.ClassName("shopping_cart_badge"));
-
-    public HeaderComponent(IWebDriver webDriver)
-    {
-        WebDriver = webDriver;
-    }
 
     // Returns 0 when the cart badge isn't shown, or the parsed badge number when items are in the cart
     public int GetCartItemCount()

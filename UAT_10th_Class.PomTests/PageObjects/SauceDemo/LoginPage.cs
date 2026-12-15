@@ -5,11 +5,11 @@ namespace UAT_10th_Class.PomTests.PageObjects.SauceDemo;
 // ==========================================
 // PAGE OBJECT 1: LOGIN PAGE (SauceDemo)
 // ==========================================
-public class LoginPage
+public class LoginPage(IWebDriver webDriver)
 {
-    public IWebDriver WebDriver { get; }
+    public IWebDriver WebDriver { get; } = webDriver;
 
-    public string Url => "https://www.saucedemo.com/";
+    public static string Url => "https://www.saucedemo.com/";
 
     // Private web elements (locators kept in one central place)
     private IWebElement UsernameInput => WebDriver.FindElement(By.Id("user-name"));
@@ -19,11 +19,6 @@ public class LoginPage
 
     // Public read-only property for reading the error text in test assertions
     public string ErrorMessageText => ErrorMessageBanner.Text;
-
-    public LoginPage(IWebDriver webDriver)
-    {
-        WebDriver = webDriver;
-    }
 
     public void NavigateToPage()
     {

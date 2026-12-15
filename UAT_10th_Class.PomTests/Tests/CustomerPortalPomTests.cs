@@ -14,7 +14,7 @@ namespace UAT_10th_Class.PomTests.Tests;
 [DoNotParallelize]
 public class CustomerPortalPomTests
 {
-    private IWebDriver _webDriver = null!;
+    private ChromeDriver _webDriver = null!;
 
     [TestInitialize]
     public void TestInitialize()
