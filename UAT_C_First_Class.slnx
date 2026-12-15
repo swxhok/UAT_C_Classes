@@ -1,16 +1,17 @@
 <Solution>
+  <Project Path="HelloWorld/HelloWorld.csproj" Id="5a8af1a0-159a-4409-b6ac-a27670a1b0c7" />
+  <Project Path="UAT_10th_Class.PomTests/UAT_10th_Class.PomTests.csproj" />
+  <Project Path="UAT_11th_Class.WaitsAndXPathTests/UAT_11th_Class.WaitsAndXPathTests.csproj" />
   <Project Path="UAT_4th_Class/UAT_4th_Class.csproj" />
   <Project Path="UAT_5th_Class/UAT_5th_Class.csproj" />
   <Project Path="UAT_6th_Class/UAT_6th_Class.csproj" />
-  <Project Path="UAT_7th_Class/UAT_7th_Class.csproj" />
   <Project Path="UAT_7th_Class.Tests/UAT_7th_Class.Tests.csproj" />
+  <Project Path="UAT_7th_Class/UAT_7th_Class.csproj" />
   <Project Path="UAT_9th_Class.SeleniumTests/UAT_9th_Class.SeleniumTests.csproj" />
-  <Project Path="UAT_SeleniumDemo.Tests/UAT_SeleniumDemo.Tests.csproj" />
-  <Project Path="UAT_10th_Class.PomTests/UAT_10th_Class.PomTests.csproj" />
-  <Project Path="UAT_11th_Class.WaitsAndXPathTests/UAT_11th_Class.WaitsAndXPathTests.csproj" />
-  <Project Path="UAT_Playwright.Tests/UAT_Playwright.Tests.csproj" />
   <Project Path="UAT_BrowserStack_Playwright.Tests/UAT_BrowserStack_Playwright.Tests.csproj" />
-  <Project Path="UAT_Percy.VisualTests/UAT_Percy.VisualTests.csproj" />
+  <Project Path="UAT_C_First_Class/UAT_C_First_Class.csproj" />
   <Project Path="UAT_ForEach_Class/UAT_ForEach_Class.csproj" />
-  <Project Path="UAT_C_First_Class.csproj" />
+  <Project Path="UAT_Percy.VisualTests/UAT_Percy.VisualTests.csproj" />
+  <Project Path="UAT_Playwright.Tests/UAT_Playwright.Tests.csproj" />
+  <Project Path="UAT_SeleniumDemo.Tests/UAT_SeleniumDemo.Tests.csproj" />
 </Solution>

@@ -10,7 +10,7 @@ description: >-
 
 ## Repository Conventions
 1. Target `net10.0` with `<ImplicitUsings>enable</ImplicitUsings>` and `<Nullable>enable</Nullable>`.
-2. Register every new `.csproj` in `UAT_C_First_Class.slnx` and exclude its folder (`<Compile Remove="<Project>\**" />`) in `UAT_C_First_Class.csproj`.
+2. Place every new project in its own subfolder and register its `.csproj` in `UAT_C_First_Class.slnx`.
 3. Use `CultureInfo.InvariantCulture` when parsing decimal strings so behavior is consistent across locales.
 4. Keep NuGet package installs pointed at `--source https://api.nuget.org/v3/index.json` when corporate feeds require separate auth.
 
