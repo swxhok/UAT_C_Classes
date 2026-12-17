@@ -1,5 +1,4 @@
 using System;
-using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using UAT_11th_Class.WaitsAndXPathTests.PageObjects.CustomerPortal;
 
@@ -12,7 +11,7 @@ namespace UAT_11th_Class.WaitsAndXPathTests.Tests;
 [DoNotParallelize] // Prevents multiple headed Chrome windows from stealing focus from each other
 public class CustomerPortalWaitsAndXPathTests
 {
-    private IWebDriver _webDriver = null!;
+    private ChromeDriver _webDriver = null!;
 
     [TestInitialize]
     public void TestInitialize()

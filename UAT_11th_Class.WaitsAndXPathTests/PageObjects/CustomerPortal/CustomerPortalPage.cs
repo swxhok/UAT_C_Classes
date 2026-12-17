@@ -13,7 +13,7 @@ public class CustomerPortalPage
     private readonly IWebDriver _webDriver;
     private readonly WebDriverWait _wait;
 
-    public string Url => "https://uat1-secure.skipton.co.uk/";
+    public static string Url => "https://secure.skipton.co.uk/";
 
     // --- Lab 11 Relative XPath Locators ---
     // 1. Tag name + exact text() match
@@ -26,7 +26,7 @@ public class CustomerPortalPage
 
     // 3. Login ID input located by @id, @name, and @data-bind attributes (Lab 11 Step 8)
     private static readonly By LoginIdByIdXPath =
-        By.XPath("//input[@id=\"loginId\"]");
+        By.XPath("//input[@id=\"LoginId\"]");
 
     private static readonly By LoginIdByNameXPath =
         By.XPath("//input[@name=\"LoginId\"]");
