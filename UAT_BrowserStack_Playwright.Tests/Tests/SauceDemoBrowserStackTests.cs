@@ -13,9 +13,12 @@ namespace UAT_BrowserStack_Playwright.Tests.Tests;
 //   3. Auto-waiting web-first Expect assertions + automatic Passed/Failed reporting
 //      in the BrowserStack Automate dashboard.
 [TestClass]
-public class SauceDemoBrowserStackTests : BrowserStackPlaywrightTestBase
+public partial class SauceDemoBrowserStackTests : BrowserStackPlaywrightTestBase
 {
     private const string SauceDemoUrl = "https://www.saucedemo.com/";
+
+    [GeneratedRegex(".*inventory\\.html")]
+    private static partial Regex InventoryUrlRegex();
 
     // 1. Basic Smoke Test on BrowserStack (uses default OS/browser or env var overrides)
     [TestMethod]
@@ -30,7 +33,7 @@ public class SauceDemoBrowserStackTests : BrowserStackPlaywrightTestBase
         await page.GetByPlaceholder("Password").FillAsync("secret_sauce");
         await page.GetByRole(AriaRole.Button, new() { Name = "Login" }).ClickAsync();
 
-        await Expect(page).ToHaveURLAsync(new Regex(".*inventory\\.html"));
+        await Expect(page).ToHaveURLAsync(InventoryUrlRegex());
         await Expect(page.Locator(".title")).ToHaveTextAsync("Products");
     }
 

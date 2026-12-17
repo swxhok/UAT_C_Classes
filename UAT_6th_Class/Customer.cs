@@ -1,36 +1,28 @@
 using System.Collections.Generic;
 
-namespace UAT_C_First_Class;
+namespace UAT_6th_Class;
 
 // ==========================================
 // LAB 6: CUSTOMER CLASS (Blueprint for Customer Objects)
 // ==========================================
-public class Customer
+public class Customer(string firstName, string surname, int age)
 {
     // --- Auto-implemented Properties ---
-    public string FirstName { get; set; }
-    public string Surname { get; set; }
-    public int Age { get; set; }
+    public string FirstName { get; set; } = firstName;
+    public string Surname { get; set; } = surname;
+    public int Age { get; set; } = age;
 
     // Challenge 1: Address stored as a dedicated Address object (nullable if not yet provided)
     public Address? Address { get; set; }
 
     // Challenge 2: Multiple savings accounts stored in a List<SavingsAccount>
-    public List<SavingsAccount> SavingsAccounts { get; set; } = new List<SavingsAccount>();
+    public List<SavingsAccount> SavingsAccounts { get; set; } = [];
 
     // Expression-bodied (read-only) property (as shown in Lesson 6 slides)
     public string FullName => $"{FirstName} {Surname}";
 
-    // --- Constructors ---
-    // Basic constructor setting FirstName, Surname, and Age
-    public Customer(string firstName, string surname, int age)
-    {
-        FirstName = firstName;
-        Surname = surname;
-        Age = age;
-    }
-
-    // Overloaded constructor that also accepts an Address (reuses the basic constructor via ': this(...)')
+    // --- Overloaded Constructor ---
+    // Overloaded constructor that also accepts an Address (reuses the primary constructor via ': this(...)')
     public Customer(string firstName, string surname, int age, Address address)
         : this(firstName, surname, age)
     {

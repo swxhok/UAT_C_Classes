@@ -11,7 +11,7 @@ public class SauceDemoTests
     // Public practice store built specifically for learning Selenium automation
     private const string BaseUrl = "https://www.saucedemo.com/";
 
-    private IWebDriver _driver = null!;
+    private ChromeDriver _driver = null!;
 
     // ==========================================
     // SETUP & TEARDOWN (Runs before/after every test)

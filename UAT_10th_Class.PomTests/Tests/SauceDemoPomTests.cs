@@ -17,7 +17,7 @@ namespace UAT_10th_Class.PomTests.Tests;
 [DoNotParallelize] // Prevents multiple headed Chrome windows from stealing focus from each other
 public class SauceDemoPomTests
 {
-    private IWebDriver _webDriver = null!;
+    private ChromeDriver _webDriver = null!;
 
     [TestInitialize]
     public void TestInitialize()

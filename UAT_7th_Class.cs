@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using UAT_7th_Class;
 
 namespace UAT_C_First_Class;
 
@@ -22,7 +23,7 @@ public static class UAT_7th_Class
             double number2 = ReadDouble("Enter your second number: ");
 
             // 3. Create a Calculator object with the parsed numbers
-            Calculator calculator = new Calculator(number1, number2);
+            Calculator calculator = new(number1, number2);
 
             // 4. Call the matching Calculator method using an if / else if statement
             try

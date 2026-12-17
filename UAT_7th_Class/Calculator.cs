@@ -1,23 +1,16 @@
 using System;
 
-namespace UAT_C_First_Class;
+namespace UAT_7th_Class;
 
 // ==========================================
 // LAB 7: CALCULATOR CLASS
 // ==========================================
 // Challenge 1: Uses 'double' for Number1 and Number2 so both whole numbers and decimals are supported.
-public class Calculator
+public class Calculator(double number1, double number2)
 {
     // --- Properties ---
-    public double Number1 { get; set; }
-    public double Number2 { get; set; }
-
-    // --- Constructor ---
-    public Calculator(double number1, double number2)
-    {
-        Number1 = number1;
-        Number2 = number2;
-    }
+    public double Number1 { get; set; } = number1;
+    public double Number2 { get; set; } = number2;
 
     // --- Methods ---
     public double Add()

@@ -1,5 +1,4 @@
 using System;
-using UAT_C_First_Class;
 
 namespace UAT_7th_Class.Tests;
 
@@ -19,7 +18,7 @@ public class CalculatorTests
     public void Add_GivenTwoNumbers_ReturnsSum(double a, double b, double expected)
     {
         // Arrange
-        Calculator calculator = new Calculator(a, b);
+        Calculator calculator = new(a, b);
 
         // Act
         double result = calculator.Add();
@@ -41,7 +40,7 @@ public class CalculatorTests
     public void Minus_GivenTwoNumbers_ReturnsDifference(double a, double b, double expected)
     {
         // Arrange
-        Calculator calculator = new Calculator(a, b);
+        Calculator calculator = new(a, b);
 
         // Act
         double result = calculator.Minus();
@@ -63,7 +62,7 @@ public class CalculatorTests
     public void Multiply_GivenTwoNumbers_ReturnsProduct(double a, double b, double expected)
     {
         // Arrange
-        Calculator calculator = new Calculator(a, b);
+        Calculator calculator = new(a, b);
 
         // Act
         double result = calculator.Multiply();
@@ -85,7 +84,7 @@ public class CalculatorTests
     public void Divide_GivenValidNumbers_ReturnsQuotient(double a, double b, double expected)
     {
         // Arrange
-        Calculator calculator = new Calculator(a, b);
+        Calculator calculator = new(a, b);
 
         // Act
         double result = calculator.Divide();
@@ -99,7 +98,7 @@ public class CalculatorTests
     public void Divide_ByZero_ThrowsDivideByZeroException()
     {
         // Arrange
-        Calculator calculator = new Calculator(10, 0);
+        Calculator calculator = new(10, 0);
 
         // Act & Assert
         Assert.ThrowsExactly<DivideByZeroException>(() => calculator.Divide());
@@ -119,7 +118,7 @@ public class CalculatorTests
     public void Power_GivenBaseAndExponent_ReturnsResult(double a, double b, double expected)
     {
         // Arrange
-        Calculator calculator = new Calculator(a, b);
+        Calculator calculator = new(a, b);
 
         // Act
         double result = calculator.Power();

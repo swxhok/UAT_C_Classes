@@ -1,9 +1,11 @@
 using System;
+using UAT_6th_Class;
 
 namespace UAT_C_First_Class;
 
 public static class UAT_6th_Class
 {
+    private static readonly int[] SampleNumbers = [1, 2, 3, 4, 5];
     public static void Run()
     {
         Console.WriteLine("=== LESSON 6: METHODS, CLASSES & OBJECTS ===\n");
@@ -21,7 +23,7 @@ public static class UAT_6th_Class
         Console.WriteLine(GetGreetingToPerson("Tom"));
 
         // Assigning a method's return value to a variable
-        int sumOfNumbers = AddNumbers(new int[] { 1, 2, 3, 4, 5 });
+        int sumOfNumbers = AddNumbers(SampleNumbers);
         Console.WriteLine($"Sum of [1, 2, 3, 4, 5] = {sumOfNumbers}");
 
         // Using a descriptive private helper method to improve readability & reusability
@@ -34,8 +36,8 @@ public static class UAT_6th_Class
         // ==========================================
         Console.WriteLine("--- 2. Creating Objects from the Customer Class ---");
 
-        // Creating an object using standard 'new Customer(...)' syntax
-        Customer customer1 = new Customer("Tom", "Bates", 35);
+        // Creating an object using simplified target-typed 'new(...)' syntax
+        Customer customer1 = new("Tom", "Bates", 35);
 
         // Creating an object using simplified target-typed 'new(...)' syntax
         Customer customer2 = new("Danny", "Clarke", 17);
@@ -59,7 +61,7 @@ public static class UAT_6th_Class
 
         // Or pass an Address object directly into the overloaded Customer constructor
         Address aliceAddress = new("10", "Oak Avenue", "Leeds", "West Yorkshire", "LS1 4AP");
-        Customer customer3 = new Customer("Alice", "Walker", 29, aliceAddress);
+        Customer customer3 = new("Alice", "Walker", 29, aliceAddress);
 
         Console.WriteLine($"{customer1.GetFullName()}'s Address: {customer1.Address?.FormattedAddress ?? "No address provided"}");
         Console.WriteLine($"{customer2.GetFullName()}'s Address: {customer2.Address?.FormattedAddress ?? "No address provided"}");
@@ -72,7 +74,7 @@ public static class UAT_6th_Class
         Console.WriteLine("--- 4. Challenge 2: Customer Savings Accounts ---");
 
         // Add multiple SavingsAccount objects to customer1
-        SavingsAccount easyAccess = new SavingsAccount("SAV-1001", 1250.50m);
+        SavingsAccount easyAccess = new("SAV-1001", 1250.50m);
         SavingsAccount fixedRate = new("SAV-2045", 5000.00m);
 
         // Call a method on a SavingsAccount object to update its balance
@@ -111,7 +113,7 @@ public static class UAT_6th_Class
 
         foreach (int number in numbers)
         {
-            totalOfNumbers = totalOfNumbers + number;
+            totalOfNumbers += number;
         }
 
         return totalOfNumbers;
